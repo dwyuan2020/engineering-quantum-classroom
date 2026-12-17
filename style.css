@@ -46,3 +46,11 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
 .core-question{background:#f4f8ff;border:1px solid #d4e0f1;border-radius:9px;margin:10px 0;padding:10px 13px}.core-question summary{cursor:pointer;color:#25496c;font-weight:700}.core-question p{margin:8px 0 0}
 #worked-problems article h3,#applications article h3{color:#214967}a{color:#105f69}a:hover{color:#0a4f83}
 .slater-guide{margin-top:22px;padding:clamp(13px,2vw,22px);border-color:#b5cfdf;background:#f8fbfe}.slater-guide h4{margin:0 0 12px;color:#183b59;font-size:1.3rem}.slater-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:0;list-style:none;counter-reset:slater;margin:0 0 18px}.slater-flow li{position:relative;padding:11px;background:#edf5fa;border-top:3px solid #27748b;border-radius:8px;counter-increment:slater}.slater-flow strong:before{content:counter(slater) "　";color:#14687a}.slater-flow p{margin:5px 0 0;overflow-wrap:anywhere}.slater-flow li:not(:last-child):after{content:"";position:absolute;top:50%;left:100%;width:15px;border-top:2px solid #79aebe}.slater-table-wrap{overflow-x:auto}.slater-table{border-collapse:collapse;width:100%;min-width:490px}.slater-table caption{text-align:left;font-weight:bold;color:#183b59;margin-bottom:7px}.slater-table th,.slater-table td{padding:8px;border:1px solid #c6dce7;text-align:left}.slater-table thead{background:#1e566a;color:white}.slater-table tbody th{background:#e8f3f6}.slater-guide>.slater-table-wrap+p{margin-top:10px}.slater-examples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.slater-examples article{background:#fff;border:1px solid #cbdce9;border-radius:9px;padding:12px}.slater-examples h5{margin:0 0 6px;font-size:1.02rem;color:#183b59}.slater-examples .formula{margin-bottom:0}@media(max-width:800px){.slater-flow{grid-template-columns:1fr 1fr}.slater-flow li:after{display:none}}@media(max-width:500px){.slater-flow,.slater-examples{grid-template-columns:1fr}}
+/* Study guide typography */
+#book-exercises .book-question {
+  font-family: "Times New Roman", SimSun, "Songti SC", "Noto Serif CJK SC", serif;
+}
+#book-exercises .book-question math {
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math;
+  font-size: 1.08em;
+}
