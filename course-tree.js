@@ -20,16 +20,22 @@ function exerciseAppendix(withIndex=true){
  const s=block('附录 · 学习指导书习题');s.id='book-exercises';
  const file='量子力学学习指导书_习题无答案.docx';
  const a=el('a','下载指导书习题（Word）');a.href='./'+encodeURIComponent(file);a.download=file;
- s.append(el('p','共 140 道原书习题，按六章编排。下载版保留题干中的公式和图。'),a);
- if(!withIndex){s.append(button('查看分章题目索引',()=>portal(6)));return;}
+ s.append(el('p','按学习指导书原题号收录六章共 140 道习题，含各小问、公式和插图。'),a);
+ if(!withIndex){s.append(button('查看分章习题',()=>portal(6)));return;}
  s.append(el('p','第六章沿用书中的原题号。'));
  bookExercises.forEach((chapter,i)=>{
   const group=el('details','','book-chapter');
   group.append(el('summary','第 '+(i+1)+' 章　'+course[i][0]+' · '+chapter.length+' 题'));
-  const list=el('ul');
-  chapter.forEach(([number,stem])=>{
-   const short=stem.replace(/^[1-6][.．]\s*\d+\s*[.．，、,：:]?\s*/,'').trim();
-   list.append(el('li',number+'　'+short));
+  const list=el('div','','book-question-list');
+  chapter.forEach(({number,paragraphs})=>{
+   const question=el('article','','book-question');
+   question.setAttribute('aria-label','原题 '+number);
+   paragraphs.forEach(markup=>{
+    const line=el('p');
+    line.innerHTML=markup;
+    question.append(line);
+   });
+   list.append(question);
   });
   group.append(list);s.append(group);
  });
