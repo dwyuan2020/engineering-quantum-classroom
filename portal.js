@@ -8,7 +8,7 @@ function setTab(index){
 function resources(){
  const s=block('学习资料');
  const files=[...new Set(course.flatMap(c=>c.slice(9)))];
- for(const name of files){const row=el('p','','download');const a=el('a',name);a.href='materials/'+encodeURIComponent(name);a.download=name;row.append(a);s.append(row);}
+ for(const name of files){const row=el('p','','download');const a=el('a',name);a.href='./'+encodeURIComponent(name);a.download=name;courseDownload(a,name);row.append(a);s.append(row);}
 }
 function choose(title,action){
  const s=block(title),grid=el('div','','portal-grid');

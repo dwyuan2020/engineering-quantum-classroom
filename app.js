@@ -82,7 +82,7 @@ function chapter(i){ radialCourse(i);
  textbookEquations(i);foundations(i);const materials=block('课程资料');
  const files=el('div','','files');
  for(const f of c.slice(9)){
-  const a=el('a',f);a.href='materials/'+encodeURIComponent(f);a.download=f;files.append(a);
+  const a=el('a',f);a.href='./'+encodeURIComponent(f);a.download=f;courseDownload(a,f);files.append(a);
  }materials.append(files);
  chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);exerciseAppendix(false);
 }

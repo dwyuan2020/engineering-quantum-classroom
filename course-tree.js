@@ -19,7 +19,7 @@ function courseTree(chapterIndex){
 function exerciseAppendix(withIndex=true){
  const s=block('附录 · 学习指导书习题');s.id='book-exercises';
  const file='量子力学学习指导书_习题无答案.docx';
- const a=el('a','下载指导书习题（Word）');a.href='materials/'+encodeURIComponent(file);a.download=file;
+ const a=el('a','下载指导书习题（Word）');a.href='./'+encodeURIComponent(file);a.download=file;
  s.append(el('p','共 140 道原书习题，按六章编排。下载版保留题干中的公式和图。'),a);
  if(!withIndex){s.append(button('查看分章题目索引',()=>portal(6)));return;}
  s.append(el('p','第六章沿用书中的原题号。'));
