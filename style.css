@@ -59,3 +59,20 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
 #book-exercises .book-question p:has(img) img {
   zoom: .78;
 }
+
+#book-exercises .book-question math {
+  font-size: 1em;
+}
+#book-exercises .book-question p {
+  line-height: 1.65;
+  overflow-x: auto;
+}
+#book-exercises .book-question p img {
+  zoom: 1;
+  max-width: min(100%, 28rem) !important;
+}
+#book-exercises .book-question .book-question-inline img {
+  width: auto !important;
+  max-height: 2.4em;
+  object-fit: contain;
+}

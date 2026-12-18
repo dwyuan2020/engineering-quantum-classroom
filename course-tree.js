@@ -33,6 +33,8 @@ function exerciseAppendix(withIndex=true){
    paragraphs.forEach(markup=>{
     const line=el('p');
     line.innerHTML=markup;
+    const hasInlineText=Array.from(line.childNodes).some(node=>node.nodeType===3&&node.textContent.trim());
+    if(hasInlineText)line.classList.add('book-question-inline');
     question.append(line);
    });
    list.append(question);
