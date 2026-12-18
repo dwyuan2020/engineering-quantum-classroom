@@ -222,7 +222,7 @@ function chapter(i){
  const lesson=block('按小节学习');lesson.id='lessons';
  sub.forEach(([title,desc,formula],j)=>{
   const item=el('article','','lesson');item.id='lesson-'+j;
-  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));item.append(buildSlideLocator(i,lessonSlideGroups[i][j]));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
+  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));item.append(buildSlideLocator(i,lessonSlideGroups[i][j],null),textbookPageButton(textbookLessonPages[i][j],i,item.id));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
  });
  const summary=block('本章关键公式'); summary.id='chapter-summary-equations'; appendSummaryEquations(summary,i);
  textbookEquations(i);foundations(i);

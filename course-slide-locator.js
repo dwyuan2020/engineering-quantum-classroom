@@ -44,8 +44,8 @@ const slideReferences = [
 const lessonSlideGroups = [[1,2,3],[0,-1,0,3],[0,-1,0,3],[0,1,0,4],[0,-1,0,3,4],[0,-1,0,3]];
 
 function buildSlideLocator(chapter, group, leaf) {
- const items = slideReferences[chapter][group];
- const refs = leaf === undefined ? items : [items[leaf]];
+ const items = slideReferences[chapter][group] || [];
+ const refs = leaf == null ? items : [items[leaf]].filter(Boolean);
  const entry = el('div', '', 'slide-locator');
  entry.append(el('strong', '对应 PPT 课件'));
  const used = new Set();
@@ -57,6 +57,8 @@ function buildSlideLocator(chapter, group, leaf) {
   const chapterPart = chapter === 4 ? ['5.1','5.2–5.3','5.4','5.5'][deckIndex-4]+' · ' : '';
   entry.append(button(chapterPart+label, () => openSlideLocator(deckIndex, start, end, note)));
  }
+ const pages=textbookTopicPages[chapter]?.[group];
+ if(pages && leaf!==null)entry.append(textbookPageButton(pages[leaf??0],chapter,'radial-topic-'+group+(leaf===undefined?'':'-'+leaf)));
  return entry;
 }
 
