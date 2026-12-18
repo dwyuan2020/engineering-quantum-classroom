@@ -1,5 +1,6 @@
+function isPublishedCourseMaterial(name){return name==='第四章 自旋与全同粒子-ydw-2026-v.pptx';}
 const tabs=document.getElementById('tabs');
-const labels=['课程首页','章节学习','知识图谱','公式速查','学习资料','随堂测验','习题附录'];
+const labels=['课程首页','章节学习','知识图谱','公式速查','学习资料','随堂测验'];
 let current=0;
 function setTab(index){
  current=index;
@@ -7,7 +8,7 @@ function setTab(index){
 }
 function resources(){
  const s=block('学习资料');
- const files=[...new Set(course.flatMap(c=>c.slice(9)))];
+ const files=[...new Set(course.flatMap(c=>c.slice(9).filter(isPublishedCourseMaterial)))];
  for(const name of files){const row=el('p','','download');const a=el('a',name);a.href='./'+encodeURIComponent(name);a.download=name;courseDownload(a,name);row.append(a);s.append(row);}
 }
 function choose(title,action){
@@ -42,13 +43,14 @@ function portal(index){
  if(index===0){
   const hero=block('量子力学');hero.classList.add('portal-hero');
   hero.append(el('p','从量子假设、波函数和算符出发，学习氢原子、量子隧穿与定态微扰。'));
+  hero.append(el('p','主讲老师：袁定旺 · 湖南大学材料科学与工程学院'));
   const actions=el('div','','shortcuts');actions.append(button('开始学习',()=>start(0)),button('探索知识图谱',()=>portal(2)));hero.append(actions);
-  textbookIntro();radialCourse();exerciseAppendix(false);
+  textbookIntro();radialCourse();
  }else if(index===1)choose('选择学习章节',i=>start(i));
  else if(index===2){show(-1);setTab(index);}
  else if(index===3)formulas();
  else if(index===4)resources();
- else if(index===5)choose('选择随堂测验',i=>start(i,'test')); else exerciseAppendix();
+ else if(index===5)choose('选择随堂测验',i=>start(i,'test'));
  window.scrollTo(0,0);
 }
 labels.forEach((label,i)=>tabs.append(button(label,()=>portal(i))));

@@ -84,3 +84,16 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
 #book-exercises .book-question .book-question-inline img {
   min-height: 1.3em;
 }
+.radial-reading-group { scroll-margin-top: 5rem; }
+.radial-reading-topic { scroll-margin-top: 5rem; margin-block: 1rem; padding-inline-start: 1rem; border-inline-start: 0.18rem solid #bad3e2; }
+.radial-reading-topic h4 { margin-block: 0.4rem; color: #173751; }
+.spin-projection { margin: 1rem 0; }
+.spin-projection svg { display: block; width: min(100%, 35rem); background: #eff6fb; border-radius: 0.75rem; }
+.spin-projection text { fill: #173751; font-size: 18px; }
+
+.display-equation { overflow-x: auto; padding: .65rem .35rem; margin-block: .5rem; background: #eef5f9; border-radius: .4rem; }
+.display-equation math { min-width: max-content; font: 1.12rem "Cambria Math", "STIX Two Math", math; }
+.quantum-diagram { margin: 1rem 0 1.25rem; }
+.quantum-diagram svg { display: block; width: min(100%, 42rem); background: #f2f7fb; border: 1px solid #d6e2ec; border-radius: .6rem; }
+.quantum-diagram text { font-size: 16px; fill: #1d354f; }
+.quantum-diagram figcaption { margin-top: .35rem; }

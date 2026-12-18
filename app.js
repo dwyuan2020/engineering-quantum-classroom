@@ -162,27 +162,68 @@ function showCourseSummary() {
  });
  window.scrollTo(0, 0);
 }
+const lectureFocus = {
+ '0/0': [
+  ['普朗克量子假说', '黑体腔壁中频率固定为 ν 的振子只能取离散能量，能量交换以 hν 为单位。温度固定时，高频振子的能量量子较大，热激发受到抑制，因而黑体谱在高频端衰减。','Eₙ = nhν，n = 0, 1, 2, …']
+ ],
+ '0/1': [
+  ['1. 定态轨道假说','电子只能在某些允许的轨道上运动。在同一条允许轨道上，电子能量保持恒定，不连续辐射。'],
+  ['2. 跃迁能级假说','电子从高能级跃迁到低能级时发射光子，反向跃迁时吸收光子。谱线频率由初末能级差决定。','hν = |E_f − E_i|'],
+  ['3. 轨道角动量量子化假说','允许的圆轨道须满足角动量量子化。联立库仑力提供向心力的关系，可求出轨道半径和能量。这里 μ 是电子与原子核的约化质量。','μvr = nℏ，n = 1, 2, …；rₙ ∝ n²；Eₙ ∝ −1/n²']
+ ],
+ '3/0': [
+  ['电子自旋与实验','电子自旋是内禀角动量。电子的自旋量子数为 1/2，沿任意给定方向的投影测量只有两个结果。斯特恩–盖拉赫实验用非均匀磁场分离银原子束，两束对应磁矩投影的量子化。','S² = 3ℏ²/4；S_z 的本征值为 ±ℏ/2'],
+  ['如何计算自旋测量概率','在 S_z 表象写成 α|↑⟩ + β|↓⟩。沿 z 测量得到 +ℏ/2 和 −ℏ/2 的概率分别为 |α|² 和 |β|²。沿 x 测量时，先投影到 S_x 的本征态 (|↑⟩ ± |↓⟩)/√2。','Ŝᵢ = (ℏ/2)σᵢ；Pₓ(±) = |α ± β|²/2']
+ ],
+ '3/1': [
+  ['自旋–轨道耦合如何分裂能级','在 LS 耦合近似下，先分别合成总轨道角动量 L 和总自旋 S，再合成为 J。等效自旋–轨道项 A L̂·Ŝ 使同一 L、S 的光谱项按 J 分裂，A 的定义含所用的角动量单位。','J = |L−S|, …, L+S；ΔE_J = Aℏ²[J(J+1)−L(L+1)−S(S+1)]/2'],
+  ['从电子组态推求光谱项','先确定开壳层及电子是否等价，再按泡利原理列出允许的微观态。把微观态按 M_L、M_S 归类，以每组 (L,S) 的 (2L+1)(2S+1) 个投影态逐项扣除，再列出各项的 J。闭壳层的 L、S 均为零。','光谱项 ²ˢ⁺¹L；光谱支项 ²ˢ⁺¹L_J；L = 0,1,2,3 对应 S、P、D、F'],
+  ['例：p² 组态的基谱支项','p 亚层有 6 个自旋轨道，任选 2 个得到 15 个微观态，可分解为 ³P、¹D、¹S，对应 9、5、1 个态。依洪特规则，先取最大 S，再在该 S 下取最大 L。p² 未半满，³P 中最小 J 的 ³P₀ 为最低支项。半满开壳层的洪特基态中 L = 0，因此 J = S。']
+ ],
+ '3/2': [
+  ['交换的是完整粒子坐标','全同粒子无法用物理性质加以区分。交换操作同时交换空间坐标与自旋坐标。玻色子波函数交换后保持原符号，费米子波函数交换后反号。两者的概率密度都保持不变。','P₁₂Ψ = ±Ψ；P₁₂² = 1'],
+  ['构建电子波函数','两电子分别占据正交自旋轨道 χₐ 和 χᵦ 时，将两种指派反对称相减。多电子情况下用 Slater 行列式。两个电子占据同一个自旋轨道时，行列式有两列相同而为零。','Ψ = [χₐ(1)χᵦ(2) − χᵦ(1)χₐ(2)]/√2'],
+  ['单重态、三重态与空间对称性','两电子的单重自旋态是反对称组合 (↑↓−↓↑)/√2，须配合对称空间部分。三重自旋态有 ↑↑、(↑↓+↓↑)/√2、↓↓ 三个分量，须配合反对称空间部分。']
+ ],
+ '4/0': [
+  ['共轭分子：先确定 π 电子和有效箱长','把沿直链离域的 π 电子近似为一维无限深势箱中的独立粒子。每个共轭碳贡献一个 π 电子，按两个自旋相反的电子占据一个空间轨道填充。对 2k 个 π 电子，最高占据轨道为 n=k，最低空轨道为 n=k+1。','Eₙ = n²h²/(8mₑL²)'],
+  ['从能级差求吸收波长','计算相邻前线轨道的能差，再令光子能量 hc/λ 等于该能差。若同系列分子的有效箱长约随链长增加，能隙整体减小，吸收峰向长波方向移动。有效箱长和键长交替会影响数值。','ΔE = Eₖ₊₁ − Eₖ = (2k+1)h²/(8mₑL²)；λ = hc/ΔE'],
+  ['例：由 460 nm 估算有效箱长','含 8 个 π 电子的链型共轭分子取 k=4。由波长反推箱长，代入电子质量，得到 L ≈ 1.12 nm。这个 L 是模型的有效长度。','L = √[(2k+1)hλ/(8mₑc)]']
+ ]
+};
+
+function appendLectureFocus(item, chapter, lesson) {
+ const topics = lectureFocus[chapter + '/' + lesson];
+ if (!topics) return;
+ const section = el('section', '', 'lecture-focus');
+ section.append(el('h4', '重点掌握'));
+ for (const [title, explanation, equation] of topics) {
+  section.append(el('h5', title), el('p', explanation));
+  if (equation) section.append(el('p', equation, 'formula'));
+ }
+ item.append(section);
+}
 function chapter(i){
  const c=course[i], sub=sections[i];
  const intro=block('第 '+(i+1)+' 章　'+c[0]);addStudyGuide(i,intro);
  if(scores[i]!==undefined)intro.append(el('p','本章最高分 '+scores[i]+' / 10','label'));
  const shortcuts=el('div','','shortcuts');
- for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末例题','worked-problems'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
- intro.append(shortcuts); radialCourse(i);
+ for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末习题','worked-problems'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
+ intro.append(shortcuts); radialCourse(i); appendRadialReadings(i);
  const map=block('本章知识图谱');map.id='map';map.append(el('p','各扇区代表一个小节，等分显示。'));pie(map,sub.map(row=>[row[0],1]),j=>jump('lesson-'+j));
  sub.forEach((row,j)=>map.append(edge(el('strong',j===0?c[0]:sub[j-1][0]),relations[i][j],button(row[0],()=>jump('lesson-'+j)))));
  const lesson=block('按小节学习');lesson.id='lessons';
  sub.forEach(([title,desc,formula],j)=>{
   const item=el('article','','lesson');item.id='lesson-'+j;
-  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));expandLesson(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
+  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
  });
  const summary=block('本章关键公式'); summary.id='chapter-summary-equations'; appendSummaryEquations(summary,i);
- textbookEquations(i);foundations(i);const materials=block('课程资料');
+ textbookEquations(i);foundations(i);const resourcesForChapter=c.slice(9).filter(isPublishedCourseMaterial);if(resourcesForChapter.length){const materials=block('课程资料');
  const files=el('div','','files');
- for(const f of c.slice(9)){
+ for(const f of resourcesForChapter){
   const a=el('a',f);a.href='./'+encodeURIComponent(f);a.download=f;courseDownload(a,f);files.append(a);
- }materials.append(files);
- chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);exerciseAppendix(false);
+ }materials.append(files);}
+ chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);
 }
 function quiz(i){
  const s=block('随堂测试 · 10 道单选题');s.id='test';

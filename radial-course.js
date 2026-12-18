@@ -39,25 +39,34 @@ function radialCourse(index){
   }
   return list;
  }
- function select(i,leaf){
+ function leafLabels(i) {
+  const labels = groups[i].slice(2,4);
+  const deep = !whole && radialDeepReadings[index + '/' + i];
+  const shortLabels = {'0/1':'光子动量','0/2':'角动量量子化','1/1':'电子电荷密度','1/3':'推导概率流','2/0':'本征方程','2/1':'厄米与对易证明','2/2':'测量与展开','2/3':'角动量矩阵','3/1':'求解自旋本征态','3/2':'多粒子态构建','3/3':'非同科电子例题','3/4':'双电子四个自旋态'};
+  return deep ? [...labels, shortLabels[index + '/' + i] || deep[0]] : labels;
+ }
+ function select(i,leaf,open=false){
   const [name,lesson,a,b,description]=groups[i];
   for(const [id,btn] of controls)btn.setAttribute('aria-pressed',String(id===(leaf===undefined?'g'+i:'g'+i+'-'+leaf)));
-  info.replaceChildren(el('h3',leaf===undefined?name:[a,b][leaf]),el('p',description));
+  info.replaceChildren(el('h3',leaf===undefined?name:leafLabels(i)[leaf]),el('p',description));
   if(whole)info.append(button('打开该章环状图与课程内容',()=>start(i)));
   else{
    const formula=sections[index][lesson][2];info.append(el('p',formula,'formula'));
-   info.append(button('打开对应小节',()=>jump('lesson-'+lesson)));
+   const target='radial-topic-'+i+(leaf===undefined?'':'-'+leaf);
+   info.append(button('阅读知识点详解',()=>jump(target)));
+   if(open){document.getElementById(target)?.focus({preventScroll:true});jump(target);}
   }
   info.append(el('h4','与其他主题的关系'),related(i));
  }
  node('root',title,[500,345],'#20315d','root');
  groups.forEach(([name,,a,b],i)=>{
   const angle=-Math.PI/2+2*Math.PI*i/groups.length,color=radialColors[i];
-  node('g'+i,name,point(angle,215,143),color,'branch',()=>select(i));
+  node('g'+i,name,point(angle,215,143),color,'branch',()=>select(i,undefined,true));
   edgeLine('root','g'+i,color);
-  [a,b].forEach((label,j)=>{
-   const id='g'+i+'-'+j,p=point(angle+(j===0?-.20:.20),385,282);
-   node(id,label,p,color,'leaf',()=>select(i,j));edgeLine('g'+i,id,color);
+  const leaves=leafLabels(i);
+  leaves.forEach((label,j)=>{
+   const id='g'+i+'-'+j,p=point(angle+(j-(leaves.length-1)/2)*(leaves.length===3?.29:.40),385,282);
+   node(id,label,p,color,'leaf',()=>select(i,j,true));edgeLine('g'+i,id,color);
   });
  });
  for(const [a,b] of relations)edgeLine('g'+a,'g'+b,'#95a5bd',true);
