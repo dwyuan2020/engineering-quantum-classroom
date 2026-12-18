@@ -208,7 +208,7 @@ function chapter(i){
  const intro=block('第 '+(i+1)+' 章　'+c[0]);addStudyGuide(i,intro);
  if(scores[i]!==undefined)intro.append(el('p','本章最高分 '+scores[i]+' / 10','label'));
  const shortcuts=el('div','','shortcuts');
- for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末习题','worked-problems'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
+ for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末习题','worked-problems'],['学习指导书习题','guide-exercises'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
  intro.append(shortcuts); radialCourse(i); appendRadialReadings(i);
  const map=block('本章知识图谱');map.id='map';map.append(el('p','各扇区代表一个小节，等分显示。'));pie(map,sub.map(row=>[row[0],1]),j=>jump('lesson-'+j));
  sub.forEach((row,j)=>map.append(edge(el('strong',j===0?c[0]:sub[j-1][0]),relations[i][j],button(row[0],()=>jump('lesson-'+j)))));
@@ -218,12 +218,12 @@ function chapter(i){
   item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
  });
  const summary=block('本章关键公式'); summary.id='chapter-summary-equations'; appendSummaryEquations(summary,i);
- textbookEquations(i);foundations(i);const resourcesForChapter=c.slice(9).filter(isPublishedCourseMaterial);if(resourcesForChapter.length){const materials=block('课程资料');
+ textbookEquations(i);foundations(i);const materials=block('课程资料');
  const files=el('div','','files');
- for(const f of resourcesForChapter){
+ for(const f of c.slice(9).filter(isPublishedCourseMaterial)){
   const a=el('a',f);a.href='./'+encodeURIComponent(f);a.download=f;courseDownload(a,f);files.append(a);
- }materials.append(files);}
- chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);
+ }materials.append(files);
+ chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);chapterGuideExercises(i);
 }
 function quiz(i){
  const s=block('随堂测试 · 10 道单选题');s.id='test';

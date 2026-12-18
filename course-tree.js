@@ -16,3 +16,28 @@ function courseTree(chapterIndex){
  });
  container.append(cols[0],root,cols[1]);s.append(container);return s;
 }
+function renderGuideQuestion(record) {
+ const article=el('article','','book-question');
+ article.setAttribute('aria-label','原题 '+record.number);
+ for(const markup of record.paragraphs){
+  const line=el('p');
+  line.innerHTML=markup;
+  if(Array.from(line.childNodes).some(node=>node.nodeType===3&&node.textContent.trim())){
+   line.classList.add('book-question-inline');
+  }
+  article.append(line);
+ }
+ const [kind,answer]=guideAnswers[record.number];
+ const panel=el('details','','worked-example');
+ panel.append(el('summary',kind==='答案'?'查看最终答案':'查看参考解答'),el('p',answer));
+ article.append(panel);
+ return article;
+}
+
+function chapterGuideExercises(index){
+ const s=block('学习指导书习题');s.id='guide-exercises';
+ s.append(el('p','概念、概率与证明题提供参考解答，计算题提供最终答案。'));
+ const list=el('div','','book-question-list');
+ for(const record of bookExercises[index])list.append(renderGuideQuestion(record));
+ s.append(list);
+}

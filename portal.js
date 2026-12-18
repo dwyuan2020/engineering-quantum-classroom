@@ -1,4 +1,4 @@
-function isPublishedCourseMaterial(name){return name==='第四章 自旋与全同粒子-ydw-2026-v.pptx';}
+function isPublishedCourseMaterial(name){return /\.(pptx|pdf)$/i.test(name);}
 const tabs=document.getElementById('tabs');
 const labels=['课程首页','章节学习','知识图谱','公式速查','学习资料','随堂测验'];
 let current=0;
