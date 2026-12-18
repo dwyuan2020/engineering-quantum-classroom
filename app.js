@@ -102,6 +102,66 @@ function addStudyGuide(chapter, intro) {
  topics.forEach(topic => list.append(el('li', topic)));
  intro.append(list);
 }
+const summaryEquations = [
+ [
+  ['量子化与光谱','Eₙ = nhν；L = nℏ；hν = |Eᵢ − E_f|','分别表示普朗克振子、波尔轨道角动量和原子跃迁的光子能量。'],
+  ['旧量子论的周期量子化','∮ p dq = nh','对周期运动的作用量施加量子化条件。']
+ ],
+ [
+  ['物质波与概率','λ = h/p；ρ = |Ψ|²；∫ |Ψ|² dx = 1','归一化积分取遍粒子可达的整个空间。'],
+  ['一维含时薛定谔方程','iℏ ∂Ψ/∂t = −[ℏ²/(2m)] ∂²Ψ/∂x² + VΨ','给定势能后，方程决定波函数的时间演化。'],
+  ['一维定态薛定谔方程','−[ℏ²/(2m)] ψ″ + Vψ = Eψ；Ψ(x,t) = ψ(x)e^(−iEt/ℏ)','势能与时间无关时，用边界条件求能量本征值。']
+ ],
+ [
+  ['厄米算符的积分关系','∫ φ* (Âψ) dx = ∫ (Âφ)* ψ dx','两函数须属于算符定义域。例如动量算符的边界条件应使分部积分的边界项消失。'],
+  ['坐标表象的算符对应','x̂ = x；p̂ₓ = −iℏ∂/∂x；Ĥ = p̂ₓ²/(2m) + V(x)；[x̂,p̂ₓ] = iℏ','位置算符乘以 x，动量算符对 x 求导。'],
+  ['矩阵力学','cᵢ = ⟨i|ψ⟩；Aᵢⱼ = ⟨i|Â|j⟩；Av = av；⟨A⟩ = c†Ac','在正交归一基底中，态是列向量，算符是矩阵。测得本征值 a 的概率为 ⟨ψ|Pₐ|ψ⟩。'],
+  ['矩阵形式的时间演化','iℏ dc/dt = Hc；dA_H/dt = (i/ℏ)[H_H,A_H] + (∂A/∂t)_H','前式是固定基底中的薛定谔方程，后式是海森堡表象的算符运动方程。']
+ ],
+ [
+  ['自旋算符','Ŝᵢ = (ℏ/2)σᵢ；[Ŝᵢ,Ŝⱼ] = iℏ Σₖ εᵢⱼₖŜₖ；Ŝ²|s,mₛ⟩ = ℏ²s(s+1)|s,mₛ⟩；Ŝ_z|s,mₛ⟩ = ℏmₛ|s,mₛ⟩','电子的 s = 1/2，mₛ = ±1/2。'],
+  ['费米子波函数','Ψ(x₁,…,x_N) = det[χⱼ(xᵢ)]/√(N!)','χⱼ 为正交归一的自旋轨道，xᵢ 同时包含空间和自旋坐标。交换两个粒子坐标，相当于交换行列式两行。'],
+  ['光谱项与支项','<sup>2S+1</sup><i>L</i><sub>J</sub>；J = |L−S|, |L−S|+1, …, L+S','电子总自旋为 S，总轨道角动量 L 用 S、P、D、F…表示。按泡利原理确定允许项，再用洪特规则判定基项及最低支项。']
+ ],
+ [
+  ['一维无限深势阱','ψₙ(x) = √(2/a) sin(nπx/a)；Eₙ = n²π²ℏ²/(2ma²)','阱内 0 &lt; x &lt; a，阱外波函数为零。由两端边界条件得到 n = 1, 2, …。'],
+  ['一维谐振子的升降算符','a = √(mω/(2ℏ)) x̂ + i p̂/√(2mℏω)；[a,a†] = 1；Ĥ = ℏω(a†a + 1/2)','a† 是 a 的伴随算符。a|n⟩ = √n|n−1⟩，a†|n⟩ = √(n+1)|n+1⟩，Eₙ = ℏω(n + 1/2)。'],
+  ['势垒与隧穿','κ = √[2m(V₀−E)]/ℏ；T ∝ e^(−2κa)','矩形势垒宽 a，E &lt; V₀。指数比例适用于 κa ≫ 1 的厚势垒近似。'],
+  ['氢原子定态','ψₙₗₘ = Rₙₗ(r)Yₗₘ(θ,φ)；Eₙ = −μe⁴/[2(4πε₀)²ℏ²n²]；P(r) = r²|Rₙₗ(r)|²','μ 为约化质量。n 决定非相对论氢原子能量，l 决定轨道角动量大小，m 决定其 z 分量，mₛ 决定电子自旋的 z 分量。'],
+  ['中心力场近似与电离能','[−(ℏ²/2mₑ)∇² + V_eff(r)]φᵢ = εᵢφᵢ；σᵢ = Σⱼ Nⱼwⱼ；Z_eff,i = Z−σᵢ；εᵢ ≈ −13.6(Z_eff,i/nᵢ)² eV','类氢轨道能量式是估算。第 q 次电离能由总能量差 I_q = E(A^q+) − E(A^((q−1)+)) 给出；相互作用体系的总能量通常不能直接用轨道能量相加。']
+ ],
+ [
+  ['非简并定态微扰','H = H₀ + λV；Eₙ⁽¹⁾ = Vₙₙ；Eₙ⁽²⁾ = Σₘ≠ₙ |Vₘₙ|²/(Eₙ⁽⁰⁾−Eₘ⁽⁰⁾)','Vₘₙ = ⟨m⁽⁰⁾|V|n⁽⁰⁾⟩。总能量写成 Eₙ⁽⁰⁾ + λEₙ⁽¹⁾ + λ²Eₙ⁽²⁾ + …。'],
+  ['波函数的一阶修正','|n⁽¹⁾⟩ = Σₘ≠ₙ |m⁽⁰⁾⟩ Vₘₙ/(Eₙ⁽⁰⁾−Eₘ⁽⁰⁾)','适用于未扰能级非简并且耦合相对于相关能级差足够小的情形。简并时先在简并子空间对角化微扰。']
+ ]
+];
+
+function appendSummaryEquations(section, index) {
+ for (const [title, equation, explanation] of summaryEquations[index]) {
+  const item = el('article', '', 'lesson');
+  const formula = el('p', '', 'formula');
+  formula.innerHTML = equation;
+  item.append(el('h4', title), formula, el('p', explanation));
+  section.append(item);
+ }
+}
+
+function showCourseSummary() {
+ setTab(-1);
+ main.replaceChildren();
+ [...nav.children].forEach(item => item.setAttribute('aria-current', 'false'));
+ nav.lastElementChild.setAttribute('aria-current', 'page');
+ block('课程总结');
+ course.forEach(([title], index) => {
+  const section = block('第 ' + (index + 1) + ' 章　' + title);
+  addStudyGuide(index, section);
+  section.append(el('h3', '关键公式'));
+  appendSummaryEquations(section, index);
+  if (index === 4) slaterScreeningGuide(section);
+  section.append(button('查看本章', () => start(index)));
+ });
+ window.scrollTo(0, 0);
+}
 function chapter(i){
  const c=course[i], sub=sections[i];
  const intro=block('第 '+(i+1)+' 章　'+c[0]);addStudyGuide(i,intro);
@@ -116,6 +176,7 @@ function chapter(i){
   const item=el('article','','lesson');item.id='lesson-'+j;
   item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));expandLesson(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
  });
+ const summary=block('本章关键公式'); summary.id='chapter-summary-equations'; appendSummaryEquations(summary,i);
  textbookEquations(i);foundations(i);const materials=block('课程资料');
  const files=el('div','','files');
  for(const f of c.slice(9)){

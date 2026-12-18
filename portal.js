@@ -53,4 +53,5 @@ function portal(index){
 }
 labels.forEach((label,i)=>tabs.append(button(label,()=>portal(i))));
 [...nav.children].forEach((b,j)=>{b.onclick=()=>j?start(j-1):portal(2)});
+nav.append(button('课程总结',showCourseSummary));
 portal(0);
