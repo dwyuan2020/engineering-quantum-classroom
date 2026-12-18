@@ -52,5 +52,10 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
 }
 #book-exercises .book-question math {
   font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math;
-  font-size: 1.08em;
+  font-size: 1em;
+}
+
+/* Keep embedded equations in proportion to the question text. */
+#book-exercises .book-question p:has(img) img {
+  zoom: .78;
 }

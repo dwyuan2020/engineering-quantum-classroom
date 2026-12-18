@@ -65,13 +65,50 @@ function overview(){ radialCourse(); knowledgeAtlas();
  const source=block('课程依据');
  source.append(el('p','《量子力学学习指导书》（2023）第 1–6 章、《量子力学讲义-v8-28》、各章 PPT 和上级目录中的分章作业。小节按指导书的学习要点归并，第五章沿用课件 5.1–5.5 编号。'));
 }
-function chapter(i){ radialCourse(i);
+const studyGuide = [
+ ['从黑体辐射和氢原子线状光谱入手，理解经典理论遇到的困难，以及能量量子化和定态假设如何引入。', [
+  '黑体辐射与普朗克假设：理解能量单元 hν 和振子能量取离散值的含义。',
+  '波尔氢原子模型：掌握定态、角动量量子化和跃迁频率条件，能求能级、轨道半径和谱线波长。',
+  '威尔逊–索末菲量子化：理解对周期运动施加量子化条件的方法，并说明旧量子论的贡献与局限。']],
+ ['从微观粒子的波粒二象性出发，用波函数描述状态，再用薛定谔方程描述状态演化。', [
+  '德布罗意关系：用 λ = h/p 联系动量与物质波波长，理解电子衍射。',
+  '波函数和统计解释：用 |ψ|² 表示概率密度，理解归一化、概率流和态叠加。',
+  '薛定谔方程：区分含时方程与定态方程，理解定态的概率分布为何不随时间改变。']],
+ ['从坐标表象的波函数出发，学习如何用线性厄米算符表示力学量，并用矩阵计算本征值和测量概率。', [
+  '算符的基本性质：线性、厄米性、对易关系及共同本征态。',
+  '本征值与测量：掌握可能测量值、出现概率、平均值和不确定关系。',
+  '表象与矩阵：用列向量表示量子态，用矩阵表示算符，能从给定矩阵求简单体系的本征值和本征态。']],
+ ['从原子光谱和磁场实验理解电子自旋，再用交换对称性与角动量耦合处理全同粒子和多电子原子。', [
+  '自旋与实验：了解斯特恩–盖拉赫实验，掌握自旋磁矩、泡利矩阵及自旋测量。',
+  '全同粒子：区分玻色子与费米子，理解交换对称性、泡利不相容原理和 Slater 行列式。',
+  '多电子角动量：用 LS 耦合确定 L、S、J，写出光谱项和支项，并用洪特规则判断基态。']],
+ ['通过典型势场的精确解理解束缚态、能量量子化和隧穿，再过渡到多电子原子的近似处理。', [
+  '一维势阱：用边界条件求本征能量与波函数，解释量子尺寸效应。',
+  '线性谐振子：掌握能级、零点能、升降算符与粒子数表象。',
+  '势垒：用波函数衔接条件分析反射、透射和量子隧穿。',
+  '氢原子：理解中心势分离变量、量子数，以及电子云的径向与角向分布。',
+  '多电子原子：理解中心力场近似，用 Slater 屏蔽规则估算有效核电荷和电离能。']],
+ ['从可精确求解的模型出发，学习如何在已知本征态的基础上近似求解受扰体系，重点掌握定态微扰。', [
+  '建立未扰体系与微扰项，判断微扰相对于相关能级间隔是否足够小。',
+  '非简并定态微扰：求能量的一、二阶修正，以及态的一阶修正。',
+  '简并定态微扰：在简并子空间内对角化微扰矩阵，判断能级是否分裂。',
+  '了解含时微扰、变分法、紧束缚近似与密度泛函方法各自处理的问题。']]
+];
+
+function addStudyGuide(chapter, intro) {
+ const [overview, topics] = studyGuide[chapter];
+ intro.append(el('h3', '学习内容提要'), el('p', overview), el('h3', '学习的主要内容'));
+ const list = el('ul');
+ topics.forEach(topic => list.append(el('li', topic)));
+ intro.append(list);
+}
+function chapter(i){
  const c=course[i], sub=sections[i];
- const intro=block('第 '+(i+1)+' 章　'+c[0]);intro.append(el('p',c[1]));
+ const intro=block('第 '+(i+1)+' 章　'+c[0]);addStudyGuide(i,intro);
  if(scores[i]!==undefined)intro.append(el('p','本章最高分 '+scores[i]+' / 10','label'));
  const shortcuts=el('div','','shortcuts');
  for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末例题','worked-problems'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
- intro.append(shortcuts);
+ intro.append(shortcuts); radialCourse(i);
  const map=block('本章知识图谱');map.id='map';map.append(el('p','各扇区代表一个小节，等分显示。'));pie(map,sub.map(row=>[row[0],1]),j=>jump('lesson-'+j));
  sub.forEach((row,j)=>map.append(edge(el('strong',j===0?c[0]:sub[j-1][0]),relations[i][j],button(row[0],()=>jump('lesson-'+j)))));
  const lesson=block('按小节学习');lesson.id='lessons';
