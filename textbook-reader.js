@@ -54,5 +54,6 @@ function textbookReader(){
   image.alt='《工程量子力学》第 '+page+' 页';
   image.src='textbook-pages/page-'+String(page).padStart(3,'0')+'.jpg';
  }
+ section.showPage=showPage;
  showPage(1);
 }
