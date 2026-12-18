@@ -1,8 +1,6 @@
 function textbookReader(){
  const section=block('《工程量子力学》在线阅读');
  section.id='textbook-reader';
- section.append(el('p','教材请在课程服务器登录后阅读。'));
- return;
  section.classList.add('chapter-slide-reader');
  const total=207;
  const controls=el('div','','slide-reader-controls');
@@ -37,7 +35,7 @@ function textbookReader(){
  figure.setAttribute('aria-label','教材预览，支持左右方向键翻页');
  const image=el('img','','slide-reader-image');
  image.draggable=false;
- image.onerror=()=>{status.textContent='第 '+page+' 页加载失败，请检查登录状态后重试。';};
+ image.onerror=()=>{status.textContent='第 '+page+' 页加载失败，请检查仓库中是否已上传该页图片。';};
  figure.append(image);
  figure.onkeydown=event=>{
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
