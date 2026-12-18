@@ -23,7 +23,7 @@ function foundations(i){
  const s=block('关键公式与求解推导');s.id='foundations';
  for(const [title,formula,body] of foundationsData[i]){
   const card=el('article','','lesson');
-  card.append(el('h3',title),el('p',formula,'formula'),el('p',body));s.append(card);
+  card.append(el('h3',title),el('p',formula,'formula'),el('p',body));appendRelatedSlide(card,i,title,body);s.append(card);
  }
 }
 
@@ -31,7 +31,7 @@ const main=document.getElementById('content');
 const nav=document.getElementById('navigation');
 let selected=-1;
 let scores={};
-try{scores=JSON.parse(localStorage.getItem('qm-best-v2')||'{}')||{}}catch{}
+try{if(!courseHosted)scores=JSON.parse(localStorage.getItem('qm-best-v2')||'{}')||{}}catch{}
 function el(tag,value='',className=''){
  const node=document.createElement(tag);node.textContent=value;node.className=className;return node;
 }
@@ -64,6 +64,7 @@ function overview(){ radialCourse(); knowledgeAtlas();
  intro.append(el('p','扇区面积按各章小节数量绘制。')); pie(intro,course.map((c,i)=>[c[0]+' · '+sections[i].length+' 节',sections[i].length]),show); for(const [a,verb,b] of chapterLinks)intro.append(edge(button(course[a][0],()=>show(a)),verb,button(course[b][0],()=>show(b))));
  const source=block('课程依据');
  source.append(el('p','《量子力学学习指导书》（2023）第 1–6 章、《量子力学讲义-v8-28》、各章 PPT 和上级目录中的分章作业。小节按指导书的学习要点归并，第五章沿用课件 5.1–5.5 编号。'));
+ textbookReader();
 }
 const studyGuide = [
  ['从黑体辐射和氢原子线状光谱入手，理解经典理论遇到的困难，以及能量量子化和定态假设如何引入。', [
@@ -142,11 +143,13 @@ function appendSummaryEquations(section, index) {
   const formula = el('p', '', 'formula');
   formula.innerHTML = equation;
   item.append(el('h4', title), formula, el('p', explanation));
+  appendRelatedSlide(item,index,title,explanation);
   section.append(item);
  }
 }
 
 function showCourseSummary() {
+ if(!mayBrowse())return;
  setTab(-1);
  main.replaceChildren();
  [...nav.children].forEach(item => item.setAttribute('aria-current', 'false'));
@@ -200,6 +203,7 @@ function appendLectureFocus(item, chapter, lesson) {
  for (const [title, explanation, equation] of topics) {
   section.append(el('h5', title), el('p', explanation));
   if (equation) section.append(el('p', equation, 'formula'));
+  appendRelatedSlide(section,chapter,title,explanation);
  }
  item.append(section);
 }
@@ -208,24 +212,25 @@ function chapter(i){
  const intro=block('第 '+(i+1)+' 章　'+c[0]);addStudyGuide(i,intro);
  if(scores[i]!==undefined)intro.append(el('p','本章最高分 '+scores[i]+' / 10','label'));
  const shortcuts=el('div','','shortcuts');
- for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末习题','worked-problems'],['学习指导书习题','guide-exercises'],['工程应用','applications'],['随堂测试','test']])shortcuts.append(button(label,()=>jump(id)));
- intro.append(shortcuts); radialCourse(i); appendRadialReadings(i);
+ for(const [label,id] of [['分章图谱','map'],['按小节学习','lessons'],['基本概念','core-questions'],['关键公式与专题图谱','textbook-equations'],['章末习题','worked-problems'],['学习指导书习题','guide-exercises'],['工程应用','applications'],['随堂测试','test']]){if(id!=='test'||canAnswer(i))shortcuts.append(button(label,()=>jump(id)));}
+ shortcuts.append(button('在线查看 PPT',()=>jump('embedded-chapter-ppt')));
+ intro.append(shortcuts); radialCourse(i);
+ embedChapterSlides(i);
+ appendRadialReadings(i);
  const map=block('本章知识图谱');map.id='map';map.append(el('p','各扇区代表一个小节，等分显示。'));pie(map,sub.map(row=>[row[0],1]),j=>jump('lesson-'+j));
  sub.forEach((row,j)=>map.append(edge(el('strong',j===0?c[0]:sub[j-1][0]),relations[i][j],button(row[0],()=>jump('lesson-'+j)))));
  const lesson=block('按小节学习');lesson.id='lessons';
  sub.forEach(([title,desc,formula],j)=>{
   const item=el('article','','lesson');item.id='lesson-'+j;
-  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
+  item.append(el('h3',/^[0-9]/.test(title)?title:(i+1)+'.'+(j+1)+'　'+title),el('p',desc),el('p',formula,'formula'));item.append(buildSlideLocator(i,lessonSlideGroups[i][j]));expandLesson(item,i,j);appendLectureFocus(item,i,j);appendCourseVisuals(item,i,j);if(i===4&&j===4)slaterScreeningGuide(item);lesson.append(item);
  });
  const summary=block('本章关键公式'); summary.id='chapter-summary-equations'; appendSummaryEquations(summary,i);
- textbookEquations(i);foundations(i);const materials=block('课程资料');
- const files=el('div','','files');
- for(const f of c.slice(9).filter(isPublishedCourseMaterial)){
-  const a=el('a',f);a.href='./'+encodeURIComponent(f);a.download=f;courseDownload(a,f);files.append(a);
- }materials.append(files);
- chapterCoreQuestions(i);chapterWorkedExamples(i);quiz(i);chapterMaterialsCases(i);chapterGuideExercises(i);
+ textbookEquations(i);foundations(i);
+ chapterCoreQuestions(i);chapterWorkedExamples(i);chapterMaterialsCases(i);chapterGuideExercises(i);
+ if(canAnswer(i))quiz(i);else readingEnd(i);
 }
 function quiz(i){
+ if(!canAnswer(i))return;
  const s=block('随堂测试 · 10 道单选题');s.id='test';
  s.append(el('p','答完后提交，查看得分和每题的正确答案。'));
  const form=el('form');
@@ -239,31 +244,46 @@ function quiz(i){
    input.type='radio';input.name='q'+q;input.value=k;input.required=true;
    label.append(input,document.createTextNode(choices[k]));field.append(label);
   }
+  appendRelatedSlide(field,i,prompt,choices[0]);
   const note=el('p','','feedback');note.hidden=true;field.append(note);feedback.push(note);
   form.append(field);answers.push(choices[0]);
  });
  const result=el('p','','result');result.setAttribute('role','status');
  const submit=el('button','提交并查看答案');submit.type='submit';
  const reset=button('重新作答',()=>{form.reset();feedback.forEach(x=>x.hidden=true);result.textContent='';});
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault();const values=new FormData(form);let score=0;
+  if(courseHosted&&courseUser?.role==='student'){
+   submit.disabled=true;
+   try{await recordChapter(i,answers.map((_,q)=>Number(values.get('q'+q))));}
+   catch(error){result.textContent='测验未保存。'+error.message;return;}
+   finally{submit.disabled=false;}
+  }
   feedback.forEach((node,q)=>{
    const good=values.get('q'+q)==='0';score+=Number(good);node.hidden=false;
    node.dataset.ok=String(good);node.textContent=good?'正确。':'正确答案：'+answers[q];
   });
-  scores[i]=Math.max(scores[i]||0,score);try{localStorage.setItem('qm-best-v2',JSON.stringify(scores))}catch{}
-  result.textContent='本次得分 '+score+' / 10。本章最高分 '+scores[i]+' / 10。';progress();
+  if(!courseHosted){scores[i]=Math.max(scores[i]||0,score);try{localStorage.setItem('qm-best-v2',JSON.stringify(scores))}catch{}}
+  result.textContent='本次得分 '+score+' / 10。本章最高分 '+(scores[i]??score)+' / 10。';progress();
   const scoreLine=main.querySelector('.label');
-  if(scoreLine)scoreLine.textContent='本章最高分 '+scores[i]+' / 10';
+  if(scoreLine)scoreLine.textContent='本章最高分 '+(scores[i]??score)+' / 10';
   result.scrollIntoView({block:'nearest'});
  };
  const actions=el('div','','shortcuts');actions.append(submit,reset);form.append(actions,result);s.append(form);
 }
 function show(i){
+ if(!mayBrowse())return;
  selected=i;main.replaceChildren();
- if(i<0)overview();else chapter(i);
+ if(i<0)overview();else {
+  chapter(i);
+  if(courseUser?.role==='student')recordChapter(i).then(()=>{
+   if(selected===i&&document.getElementById('finish-reading'))document.getElementById('finish-reading').disabled=false;
+  }).catch(error=>{
+   if(selected===i)main.prepend(el('p','浏览记录未保存。'+error.message,'feedback'));
+  });
+ }
  [...nav.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===selected+1)));
 }
 nav.append(button('全书知识导图与图谱',()=>show(-1)));
 course.forEach((c,i)=>nav.append(button('第 '+(i+1)+' 章　'+c[0],()=>show(i))));
-progress();show(-1);
+progress();

@@ -97,3 +97,71 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
 .quantum-diagram svg { display: block; width: min(100%, 42rem); background: #f2f7fb; border: 1px solid #d6e2ec; border-radius: .6rem; }
 .quantum-diagram text { font-size: 16px; fill: #1d354f; }
 .quantum-diagram figcaption { margin-top: .35rem; }
+
+.course-pathway { display: grid; gap: 1.45rem; }
+.pathway-stage { display: grid; grid-template-columns: minmax(5rem,7.5rem) minmax(0,1fr); gap: .75rem; align-items: start; position: relative; }
+.pathway-stage:not(:last-child)::after { content: "↓"; position: absolute; bottom: -1.42rem; left: 56%; color: #526b82; font-size: 1.18rem; }
+.pathway-stage h3 { font-size: 1.05rem; margin: .65rem 0; color: #0b6e64; }
+.pathway-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9.8rem),1fr)); gap: .6rem; }
+.pathway-card { padding: .75rem; border: 1px solid #c5d5e2; background: #f5f9fc; border-radius: .6rem; }
+.pathway-card h4 { margin: 0 0 .42rem; font-size: 1.05rem; }
+.pathway-card p { margin: .28rem 0; font-size: .95rem; line-height: 1.55; }
+.pathway-core { background: #183954; color: #fff; }
+.pathway-core h4 { color: inherit; }
+.pathway-example { background: #e9f2f8; }
+.pathway-note { padding: .65rem .8rem; margin-top: 1.15rem; border-left: .25rem solid #16766b; background: #eef6f6; }
+@media (max-width: 620px) {
+ .pathway-stage { grid-template-columns: 1fr; gap: 0; }
+ .pathway-stage:not(:last-child)::after { left: 49%; }
+}
+
+.slide-locator { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.65rem 0; color:#21645f; }
+.slide-locator button { padding:.3rem .55rem; }
+.slide-dialog { width:min(58rem, calc(100% - 2rem)); max-height:85vh; border:1px solid #cadce6; border-radius:.8rem; padding:1rem; color:#173751; }
+.slide-dialog::backdrop { background:rgba(18,36,54,.55); }
+.slide-dialog-bar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; align-items:center; }
+.slide-dialog-bar h3 { margin:0; overflow-wrap:anywhere; }
+.slide-dialog img { display:block; width:100%; height:auto; margin-top:.6rem; }
+.slide-dialog img[hidden] { display:none; }
+.slide-dialog-content { overflow-wrap:anywhere; }
+.slide-text-preview { padding:.5rem 1rem; margin-top:.6rem; border-radius:.5rem; background:#f1f6fa; }
+.slide-context { color:#406579; }
+
+.slide-reader-controls,.slide-reader-jump {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;}
+.slide-reader-controls {margin-bottom:.8rem;}
+.slide-reader-jump {margin:0;}
+.slide-reader-jump input {width:4.7rem;padding:.38rem;border:1px solid #9eb4c5;border-radius:.35rem;background:#fff;color:#173751;}
+.slide-reader {margin:0;max-width:68rem;}
+.slide-reader-image {display:block;width:100%;height:auto;border:1px solid #cbdbe6;background:#fff;}
+
+.chapter-slide-reader:fullscreen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: clamp(.5rem, 2vw, 1.5rem);
+  background: #f3f7fa;
+  overflow: auto;
+}
+.chapter-slide-reader:fullscreen h2 { margin: 0; }
+.chapter-slide-reader:fullscreen .slide-reader { flex: 1; min-height: 0; width: 100%; max-width: none; }
+.chapter-slide-reader:fullscreen .slide-reader-image { width: 100%; height: 100%; object-fit: contain; border: 0; background: none; }
+
+.textbook-page { margin-inline:auto; max-width: 42rem; }
+.course-account-form { display:grid; gap:.65rem; max-width:42rem; margin-block:1rem; }
+.course-account-form :is(input:not([type=checkbox]),select,textarea) {
+ box-sizing:border-box; width:100%; padding:.55rem; font:inherit; color:inherit;
+ border:1px solid #9eb4c5; border-radius:.35rem; background:#fff;
+}
+.course-progress-table { overflow-x:auto; }
+.course-progress-table table { width:100%; border-collapse:collapse; white-space:nowrap; }
+.course-progress-table :is(th,td) { text-align:left; border-bottom:1px solid #cbdbe6; padding:.65rem; }
+.course-progress-table thead { background:#ecf3f7; }
+.answer-row {display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:16px 0; border-bottom:1px solid #d8e6ee}
+.answer-row strong {flex:1 1 16rem}
+.answer-row span {color:#48647a}
+.grade-dialog {border:1px solid #aac9d8; color:#132f47; border-radius:16px; width:min(450px,94vw)}
+.grade-dialog::backdrop {background:#102d4666}
+.course-progress-table button {margin-left:.5rem}
+#finish-reading:disabled {opacity:.55}
+.homework-text {white-space:pre-wrap}

@@ -81,7 +81,7 @@ const diagramDot = (cx,cy,r,fill) => ['circle',{cx,cy,r,fill}];
 
 function angularDistribution(section) {
  const {blue,red,gray,ink}=diagramPalette;
- section.append(el('h4','氢原子轨道的角向分布'));
+ section.append(el('h4','氢原子轨道的角向分布'),button('查看 5.5 课件第 18–20 页',()=>openSlideLocator(7,18,20)));
  section.append(el('p','氢原子定态波函数可分为径向部分 Rₙₗ(r) 与角向部分 Yₗₘ(θ,φ)。归一化后，在立体角 dΩ 内找到电子的概率为 |Yₗₘ|²dΩ，其中 dΩ=sinθ dθ dφ。若固定半径比较单位立体角，|Y|² 越大，该方向的概率密度越高。径向分布 r²|R|² 则回答电子离核多远。'));
  section.append(el('p','轨道图必须先看图例。画 |Y| 时，轮廓半径表示振幅绝对值，颜色区分实轨道的正负相位。画 |Y|² 时，图只表示角向概率密度。常见的三维轨道等值面还包含径向部分。“+”和“−”是相位标签，电子电荷始终为负。'));
  section.append(quantumDiagram('s 和 p 轨道角向分布','实轨道截面示意。s 轨道角向各向同性。pₓ 两瓣振幅相反，yz 平面为角节点。',[
@@ -96,7 +96,7 @@ function angularDistribution(section) {
 
 function coPlatinumBond(section) {
  const {blue,red,gold,gray,ink}=diagramPalette;
- section.append(el('h4','CO 在 Pt(111) 顶位吸附的成键示意'));
+ section.append(el('h4','CO 在 Pt(111) 顶位吸附的成键示意'),button('相关课件：5.5 第 19–20 页',()=>openSlideLocator(7,19,20,'CO/Pt(111) 是网页延伸案例。对应课件页介绍角向波函数和电子云。')));
  const orange='#ac4d13', teal='#087884', phasePlus='#e8d9fa', phaseMinus='#d4e9f9';
  const lobe=(x,y,rx,ry,phase,stroke,rotation=0)=>[
   ['ellipse',{cx:x,cy:y,rx,ry,fill:phase==='+'?phasePlus:phaseMinus,stroke,'stroke-width':2,transform:'rotate('+rotation+' '+x+' '+y+')'}],
@@ -216,7 +216,7 @@ function appendCourseVisuals(item, chapter, lesson) {
    diagramLine(270,76,270,113,red,true),diagramText(290,100,'发射 hν = E₃ − E₂'),
    diagramLine(185,210,185,117,blue,true),diagramText(200,162,'吸收 hν = E₂ − E₁')
   ]));
-  section.append(el('h4','多电子原子的平均场近似'));
+  section.append(el('h4','多电子原子的平均场近似'),button('查看 5.5 课件第 30–35 页',()=>openSlideLocator(7,30,35)));
   section.append(quantumDiagram('电子间排斥到有效势','左图表示某个电子与其他电子的排斥，右图用球平均的有效势示意平均场近似。',[
    diagramDot(144,125,18,gold),diagramText(126,154,'原子核'),
    ...[[50,75],[211,75],[65,190],[223,166]].flatMap(([x,y])=>[diagramDot(x,y,10,blue),diagramLine(144,125,x,y,gray)]),

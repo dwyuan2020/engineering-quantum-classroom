@@ -28,7 +28,8 @@ function textbookEquations(i){
  for(const [title,equation,desc] of keyTopics[i]){
   const lesson=el('article','','lesson');
   const math=el('div','','formula equation-display');math.innerHTML=equation;
-  lesson.append(el('h3',title),math,el('p',desc));s.append(lesson);
+  lesson.append(el('h3',title),math,el('p',desc));
+  appendRelatedSlide(lesson,i,title,desc);s.append(lesson);
  }
  if(i===3||i===4)atomicGraph(i);
 }

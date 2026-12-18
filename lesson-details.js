@@ -5,5 +5,6 @@ function expandLesson(item,chapter,section){
  walkthrough.append(el('h4',title),el('p',body),el('p',formula,'formula'));
  const worked=el('details','','worked-example');
  worked.append(el('summary','例题与解读'),el('p',example));
+ appendRelatedSlide(worked,chapter,title,example);
  walkthrough.append(worked);item.append(walkthrough);
 }

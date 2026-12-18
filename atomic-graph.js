@@ -23,6 +23,7 @@ function atomicGraph(chapter){
   const branch=branches[i],id=i+'-'+j,[title,body,example]=branch.slice(1)[j];
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===id));
   detail.replaceChildren(el('h3',title),el('p',body),el('p',example,'formula'));
+  appendRelatedSlide(detail, /光谱项|洪特|交换|磁性/.test(title) ? 3 : chapter,title,body);
   const related=el('ul');
   for(const [from,to,label] of relations){
    if(id!==from&&id!==to)continue;

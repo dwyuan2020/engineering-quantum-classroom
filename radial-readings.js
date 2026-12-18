@@ -101,14 +101,14 @@ function appendRadialReadings(index) {
   const group = el('article', '', 'lesson radial-reading-group');
   group.id = 'radial-topic-' + i;
   group.tabIndex = -1;
-  group.append(el('h3', name), el('p', overview));
+  group.append(el('h3', name), el('p', overview), buildSlideLocator(index,i));
   if (index === 3 && i === 0) group.append(spinProjectionDiagram());
   for (const [j, label] of [first, second].entries()) {
    const topic = el('section', '', 'radial-reading-topic');
    topic.id = group.id + '-' + j;
    topic.tabIndex = -1;
    const extra = readingExtensions[index + '/' + i + '/' + j];
-   topic.append(el('h4', label), el('p', texts[j] + (extra || '')));
+   topic.append(el('h4', label), el('p', texts[j] + (extra || '')), buildSlideLocator(index,i,j));
    if (index === 1 && i === 3) topic.append(button('关联第 5 章 · 势垒与隧穿', () => start(4, 'radial-topic-3-1')));
    if (index === 4 && i === 3) topic.append(button('回顾第 2 章 · 概率流', () => start(1, 'radial-topic-3-0')));
    group.append(topic);
@@ -121,6 +121,7 @@ function appendRadialReadings(index) {
    topic.tabIndex = -1;
    topic.append(el('h4', heading));
    blocks.forEach((text, position) => topic.append(el('p', text, position === 1 ? 'formula' : '')));
+   topic.append(buildSlideLocator(index,i,2));
    if (index === 3 && i === 4) topic.append(twoElectronSpinTable());
    if (index === 1 && i === 3) topic.append(button('应用到势垒透射率', () => start(4, 'radial-topic-3-1')));
    group.append(topic);

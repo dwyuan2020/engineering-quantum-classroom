@@ -1,4 +1,5 @@
 function courseDownload(link,name){
+ if(location.protocol==='file:')return;
  if(name!=='第四章 自旋与全同粒子-ydw-2026-v.pptx')return;
  link.href='#';
  link.onclick=async event=>{
@@ -7,7 +8,7 @@ function courseDownload(link,name){
   link.dataset.loading='true';link.textContent='正在准备第四章课件…';
   try{
    const chunks=await Promise.all(['ch4-a.bin','ch4-b.bin'].map(async part=>{
-    const res=await fetch('./'+part);
+    const res=await fetch('materials/'+part);
     if(!res.ok)throw Error('Download failed');
     return res.arrayBuffer();
    }));

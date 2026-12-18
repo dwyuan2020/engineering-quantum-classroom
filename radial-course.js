@@ -3,6 +3,7 @@ const radialColors=['#9d315c','#176b88','#367550','#72518b','#93521e','#385998']
 const bookRelations=[[0,1,'量子化与物质波引出波函数'],[1,2,'波函数和测量由算符统一描述'],[2,3,'把角动量算符用于自旋和多电子态'],[1,4,'定态薛定谔方程用于典型势场'],[3,4,'以轨道和自旋标记原子态及光谱项'],[4,5,'把典型模型的精确解作为零级解'],[2,5,'用矩阵元计算态混合和能量修正']];
 function radialCourse(index){
  const whole=index===undefined;
+ if(whole)coursePathway();
  const title=whole?'量子力学':radialChapters[index][0];
  const groups=whole?radialChapters.map(([name,branches],i)=>[course[i][0],i,branches[0][0],branches.at(-1)[0],name+'。本章涉及'+branches.map(b=>b[0]).join('、')+'。']):radialChapters[index][1];
  const relations=whole?bookRelations:radialChapters[index][2];
@@ -71,4 +72,39 @@ function radialCourse(index){
  });
  for(const [a,b] of relations)edgeLine('g'+a,'g'+b,'#95a5bd',true);
  select(0);
+}
+
+
+function coursePathway(){
+ const section=block('量子力学如何连接基础科学与材料设计？');
+ section.id='course-pathway';
+ const map=el('div','','course-pathway');
+ const card=(title,lines,variant='')=>{
+  const item=el('div','','pathway-card '+variant);
+  item.append(el('h4',title),...lines.map(line=>el('p',line)));
+  return item;
+ };
+ const stage=(title,items)=>{
+  const row=el('div','','pathway-stage');
+  const cards=el('div','','pathway-cards');
+  cards.append(...items);row.append(el('h3',title),cards);map.append(row);
+ };
+ stage('基础课程',[
+  card('高等数学 · 线性代数',['微分方程、线性空间与本征值']),
+  card('大学物理',['波动、经典力学与电磁学']),
+  card('材料化学',['原子结构、电子排布与化学键'])
+ ]);
+ stage('理论桥梁',[
+  card('工程量子力学',['薛定谔方程 · 算符与本征态 · 角动量与自旋 · 多电子近似','由微观模型求电子态、能级与可观测量'],'pathway-core')
+ ]);
+ stage('专业课程',[
+  card('结构与稳定性',['材料科学基础 · 固体物理','原子轨道 → 化学键','结合能 → 结构稳定性']),
+  card('电、光、磁性能',['材料物理性能 · 功能材料','能带、态密度 → 电学与光学','自旋、交换作用 → 磁性']),
+  card('实验表征',['材料分析测试技术','能级跃迁 → 光谱解读','电子波散射 → 电子衍射']),
+  card('计算与预测',['计算材料学','量子理论 → 第一性原理与密度泛函理论（DFT）','计算电子结构、能量与势垒'])
+ ]);
+ stage('工程应用',[
+  card('材料设计与验证',['成分与工艺 → 结构 → 性能 → 服役表现','以半导体量子阱为例：调整阱宽 → 调控电子与空穴子带 → 改变发光波长 → 用光谱检验。','根据实验与服役反馈修正模型，再调整成分或工艺。'],'pathway-example')
+ ]);
+ section.append(map,el('p','跨尺度补充：量子力学提供微观依据。相变、组织演化与宏观失效还需结合热力学、动力学与力学。','pathway-note'),el('p','箭头表示知识支撑和分析路径。','label'));
 }

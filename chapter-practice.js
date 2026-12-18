@@ -6,6 +6,7 @@ function chapterWorkedExamples(i){
  [...workedProblems[i], ...additionalWorkedProblems[i]].forEach(([title,prompt,concepts,steps],j)=>{
   const article=el('article','','lesson');
   article.append(el('h3','习题 '+(i+1)+'.'+(j+1)+'　'+title),el('p',prompt),el('p','所用知识点　'+concepts,'label'));
+  appendSlideLink(article,i,workedSlidePages[i][j]);
   const answer=el('details','','worked-example');answer.append(el('summary','展开详细解答'));
   const list=el('ol');
   for(const step of steps)list.append(el('li',step));
@@ -16,8 +17,11 @@ function chapterMaterialsCases(i){
  const s=block('章末材料科学与器件应用');s.id='applications';
  for(const [j,entry] of materialsCases[i].entries()){
   appendMaterialsCase(s,entry,existingMaterialsDiagrams[i][j]);
+  appendRelatedSlide(s.lastElementChild,i,entry[0],entry[2]);
  }
  for(const [title,system,concepts,explanation,diagram,source] of additionalMaterialsCases[i]){
   appendMaterialsCase(s,[title,system,concepts,explanation,source],diagram);
+  appendRelatedSlide(s.lastElementChild,i,title,concepts);
+  appendRelatedSlide(s.lastElementChild,i,title,concepts);
  }
 }
