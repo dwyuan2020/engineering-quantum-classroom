@@ -76,3 +76,11 @@ nav button[aria-current=true],.shortcuts button:hover{background:#e4f4ef;border-
   max-height: 2.4em;
   object-fit: contain;
 }
+/* Keep standalone figures readable while preserving their proportions. */
+#book-exercises .book-question p:has(img):not(.book-question-inline) img {
+  min-width: min(100%, 13rem);
+  max-width: min(100%, 28rem) !important;
+}
+#book-exercises .book-question .book-question-inline img {
+  min-height: 1.3em;
+}

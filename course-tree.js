@@ -22,7 +22,6 @@ function exerciseAppendix(withIndex=true){
  const a=el('a','下载指导书习题（Word）');a.href='./'+encodeURIComponent(file);a.download=file;
  s.append(el('p','按学习指导书原题号收录六章共 140 道习题，含各小问、公式和插图。'),a);
  if(!withIndex){s.append(button('查看分章习题',()=>portal(6)));return;}
- s.append(el('p','第六章沿用书中的原题号。'));
  bookExercises.forEach((chapter,i)=>{
   const group=el('details','','book-chapter');
   group.append(el('summary','第 '+(i+1)+' 章　'+course[i][0]+' · '+chapter.length+' 题'));
